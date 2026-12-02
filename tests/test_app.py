@@ -82,8 +82,8 @@ def test_alle_experimente_zeigen_ihre_verdikte(daten):
     assert [s.value for s in at.subheader] == [
         "🔬 Experiment 1: Die letzten Prozent sind teuer", "🔬 Experiment 2: Halbe Streuung, ein Viertel Puffer (unabhängige Zeiten)",
         "🔬 Experiment 3: Gleiche Streuung je Stück, anderer Bedarf", "🔬 Experiment 4: Die Streuung über viele Stücke"]
-    assert [e.label for e in at.expander] == ["So funktioniert die Linie", "⚠️ Annahmen, Grenzen und bekannte Probleme",
-                                              "📐 Mathematische Formulierung"]
+    assert [e.label for e in at.expander] == ["💬 In einfachen Worten", "So funktioniert die Linie",
+                                              "⚠️ Annahmen, Grenzen und bekannte Probleme", "📐 Mathematische Formulierung"]
 
 
 @pytest.mark.parametrize("name", list(C.PRESETS))

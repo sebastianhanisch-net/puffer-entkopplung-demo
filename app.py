@@ -79,10 +79,23 @@ dazwischen liegen **B Pufferplätze**. Station 1 hat immer ein nächstes Stück,
 jedes fertige Stück sofort ab. **Wie viele Plätze braucht es, damit sie sich kaum noch
 gegenseitig aufhalten?** Alle Anlagenwerte sind **Annahmen**.
 
+Wer das Problem zuerst ohne Fachbegriffe verstehen will, öffnet „💬 In einfachen Worten“.
+
 Weiter unten: der Abschnitt **❓ Wie viel Puffer braucht diese Linie?**, vier **🔬 Experimente**, **🚧 Wo die Annahmen enden**,
 der Ausklapper **⚠️ Annahmen, Grenzen und bekannte Probleme** und die **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/puffer-entkopplung-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Zwei Stationen arbeiten auf einem erfundenen Umschlaghof hintereinander: Ein Kran übergibt an ein Stapelgerät, dazwischen liegen Pufferplätze. Schwanken die Arbeitszeiten, hält die gerade langsamere Station die andere auf. Die Demo fragt, wie viele Plätze nötig sind, damit sich beide kaum noch aufhalten, und zeigt, dass die letzten Prozent besonders viel Platz kosten. Sie zeigt auch, dass nicht nur zählt, wie stark die einzelnen Zeiten schwanken, sondern auch, in welcher Reihenfolge sie kommen. Die Faustregel „halbe Streuung, ein Viertel Puffer“ ist nur gemessen und gilt für unabhängige Zeiten. Seltene lange Stillstände sind eine Ausnahme von ihr. Alle Werte sind angenommen, und nichts davon ist auf ein Terminal übertragen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/puffer-entkopplung-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 
 with st.expander("So funktioniert die Linie", expanded=True):
     st.markdown(
@@ -294,22 +307,31 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/puffer-entkopplung-erklaert.json, nicht von Hand ändern)
     st.markdown(
-        """
-**Lesehilfe.** Gegeben sind die Bearbeitungszeiten beider Stationen und die Zahl B der Pufferplätze; gesucht sind der
-Wirkungsgrad der Linie und das kleinste B, das ein Ziel erreicht.
+        r"""
+**Lesehilfe.** Gegeben sind die Bearbeitungszeiten beider Stationen und die Zahl $B$ der Pufferplätze. Gesucht sind der Wirkungsgrad der Linie und das kleinste $B$, das ein Ziel erreicht.
 
 | Symbol | Bedeutung |
 |---|---|
-| S₁(n), S₂(n) | Bearbeitungszeit von Stück n an Station 1 bzw. 2 (Mittel 1) |
-| D₁(n) | Zeitpunkt, zu dem Stück n Station 1 verlässt |
-| D₂(n) | Zeitpunkt, zu dem Station 2 mit Stück n fertig ist |
-| B | Pufferplätze zwischen den Stationen |
-| N, W | Zahl der Stücke und Vorlauf |
-| X, X₁, X₂ | Durchsatz der Linie und der Stationen einzeln im Messfenster |
-| E | Wirkungsgrad |
-| V₁, V₂ | Langzeit-Streuung je Stück von Station 1 bzw. 2 |
+| $S_1(n)$, $S_2(n)$ | Bearbeitungszeit von Stück $n$ an Station 1 bzw. 2 (Mittel 1) |
+| $D_1(n)$ | Zeitpunkt, zu dem Stück $n$ Station 1 verlässt |
+| $D_2(n)$ | Zeitpunkt, zu dem Station 2 mit Stück $n$ fertig ist |
+| $B$ | Pufferplätze zwischen den Stationen |
+| $N$, $W$ | Zahl der Stücke und Vorlauf |
+| $X$, $X_1$, $X_2$ | Durchsatz der Linie und der Stationen einzeln im Messfenster |
+| $E$ | Wirkungsgrad |
+| $V_1$, $V_2$ | Langzeit-Streuung je Stück von Station 1 bzw. 2 |
+| $\mathrm{VK}$ | Variationskoeffizient der Zeit je Stück |
+| $q$, $\delta$ | Phasen: Wechselwahrscheinlichkeit je Stück und Abstand der Phasenmittel vom Mittel 1 |
+| $\varphi$ | Koeffizient der gleitenden Korrelation (AR(1)) |
 
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/puffer-entkopplung-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
+    st.markdown(
+        """
 **Rekursion** (Werte mit negativem Index sind 0):
 """
     )
